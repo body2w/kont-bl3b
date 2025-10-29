@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>image slider</title>
+    <style>
+      img {
+        display: none;
+      }
+      .image-holder .active {
+        display: block;
+      }
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+      .container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        background-color: #eee;
+        padding: 20px;
+        border-radius: 10px;
+      }
+      button {
+        font-size: 1.5rem;
+        background-color: rgb(84, 189, 255);
+        color: white;
+        padding: 10px;
+        border-radius: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="image-holder" id="holder">
+        <img class="active" src="./images/avatar-01.png" alt="" />
+        <img id="image-2" src="./images/avatar-02.png" alt="" />
+        <img id="image-3" src="./images/avatar-03.png" alt="" />
+      </div>
+      <div class="btns">
+        <button>change</button>
+      </div>
+    </div>
+    <script>
+      var images = document.getElementsByTagName("img");
+      var current = 0;
+
+      document.querySelector("button").onclick = function () {
+        images[current].classList.remove("active");
+
+        current++;
+
+        if (current >= images.length) {
+          current = 0;
+        }
+
+        images[current].classList.add("active");
+      };
+    </script>
+  </body>
+</html>
